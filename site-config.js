@@ -6,6 +6,6 @@ window.SITE_CONFIG = {
   ownerName: "Connor Savenas",
   locationText: "Southwest Florida & Remote Nationwide",
   contactEmail: "connor@provyne.com",
-  formspreeId: "YOUR_FORMSPREE_ID",
-  calendlyUrl: "YOUR_CALENDLY_URL"
+  formspreeId: "",
+  calendlyUrl: ""
 };

@@ -55,6 +55,11 @@
     input, select, textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; font-size:0.94rem; }
     footer { padding:32px 0; border-top:1px solid var(--line); font-size:0.84rem; color:var(--muted); background:#fff; }
     .disclaimer { margin-top:10px; font-size:0.8rem; color:#64748b; }
+    .pay-banner { display:none; padding:14px 0; border-bottom:1px solid var(--line); font-size:0.93rem; }
+    .pay-banner.is-success { display:block; background:#ecfdf5; border-color:#a7f3d0; color:#065f46; }
+    .pay-banner.is-cancelled { display:block; background:#fffbeb; border-color:#fde68a; color:#92400e; }
+    .pay-banner-inner { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .pay-dismiss { background:transparent; border:1px solid currentColor; color:inherit; border-radius:6px; padding:4px 10px; font-size:0.8rem; font-weight:700; cursor:pointer; }
     @media (max-width:640px) { .nav-links a:not(.btn) { display:none; } .hero { padding:48px 0 40px; } }
   </style>
 </head>
@@ -70,6 +75,13 @@
       </nav>
     </div>
   </header>
+
+  <div id="pay-banner" class="pay-banner" role="status" aria-live="polite">
+    <div class="wrap pay-banner-inner">
+      <div id="pay-banner-text"></div>
+      <button id="pay-dismiss" class="pay-dismiss" type="button">Dismiss</button>
+    </div>
+  </div>
 
   <main id="top">
     <section class="hero">
@@ -232,6 +244,27 @@
           btn.target = "_blank";
           btn.rel = "noopener";
         });
+      }
+      var payStatus = new URLSearchParams(window.location.search).get("payment");
+      var payBanner = document.getElementById("pay-banner");
+      var payText = document.getElementById("pay-banner-text");
+      if (payBanner && payText && (payStatus === "success" || payStatus === "cancelled")) {
+        if (payStatus === "success") {
+          payBanner.classList.add("is-success");
+          payText.textContent = "Payment received \u2014 thank you. Your Stripe receipt has been emailed, and we will send your read-only intake instructions within 1 business day.";
+        } else {
+          payBanner.classList.add("is-cancelled");
+          payText.textContent = "Checkout cancelled \u2014 no charge was made. Restart anytime from your invoice link or email " + (cfg.contactEmail || "connor@provyne.com") + " with questions.";
+        }
+        var dismissBtn = document.getElementById("pay-dismiss");
+        if (dismissBtn) {
+          dismissBtn.addEventListener("click", function () {
+            payBanner.style.display = "none";
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+            }
+          });
+        }
       }
       var form = document.getElementById("diagnostic-form");
       var msg = document.getElementById("form-msg");
