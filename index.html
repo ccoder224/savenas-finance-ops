@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savenas Finance Operations | Read-Only Reconciliation &amp; Audit-Ready Tie-Outs</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --card:#ffffff; --accent:#0f4c81; --accent2:#0d9488; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+    .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
+    .nav { display:flex; align-items:center; justify-content:space-between; height:68px; gap:16px; }
+    .brand { font-weight:800; font-size:1.05rem; letter-spacing:-0.02em; color:var(--ink); text-decoration:none; }
+    .brand span { color:var(--accent); }
+    .nav-links { display:flex; gap:20px; align-items:center; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:0.92rem; font-weight:600; }
+    .nav-links a:hover { color:var(--ink); }
+    .btn { display:inline-block; background:var(--accent); color:#fff !important; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700; font-size:0.92rem; border:1px solid transparent; cursor:pointer; }
+    .btn:hover { background:#0b3a63; }
+    .btn-outline { background:#fff; color:var(--accent) !important; border-color:var(--accent); }
+    .hero { padding:72px 0 56px; background:linear-gradient(180deg,#ffffff 0%,#f1f5f9 100%); border-bottom:1px solid var(--line); }
+    .pill { display:inline-block; background:#e0f2fe; color:#0369a1; font-weight:700; font-size:0.8rem; padding:4px 12px; border-radius:999px; margin-bottom:16px; letter-spacing:0.02em; }
+    h1 { font-size:clamp(2rem,4vw,3rem); line-height:1.12; letter-spacing:-0.03em; max-width:820px; margin-bottom:18px; }
+    .lead { font-size:1.12rem; color:var(--muted); max-width:700px; margin-bottom:28px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:32px; }
+    .trust-bar { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; padding-top:24px; border-top:1px solid var(--line); font-size:0.9rem; color:var(--muted); }
+    .trust-bar strong { color:var(--ink); display:block; }
+    section { padding:64px 0; }
+    h2 { font-size:1.75rem; letter-spacing:-0.02em; margin-bottom:10px; }
+    .sub { color:var(--muted); margin-bottom:32px; max-width:680px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:20px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:26px; display:flex; flex-direction:column; gap:12px; }
+    .tag { font-size:0.76rem; font-weight:700; text-transform:uppercase; color:var(--accent2); letter-spacing:0.05em; }
+    .card h3 { font-size:1.2rem; }
+    .card ul { padding-left:18px; color:var(--muted); font-size:0.94rem; }
+    .card li { margin-bottom:6px; }
+    .price-note { margin-top:auto; padding-top:14px; border-top:1px solid var(--line); font-weight:700; font-size:0.95rem; color:var(--ink); }
+    .sample-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .sample-link { font-size:0.82rem; font-weight:700; color:var(--accent); text-decoration:none; padding:5px 10px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; }
+    .sample-link:hover { background:#e0f2fe; border-color:var(--accent); }
+    .band { background:#0f172a; color:#f8fafc; }
+    .band h2, .band strong { color:#fff; }
+    .band .sub, .band p, .band li { color:#cbd5e1; }
+    .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:24px; }
+    .step { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:20px; }
+    .step-num { font-size:0.8rem; font-weight:800; color:#38bdf8; margin-bottom:6px; }
+    .table-wrap { overflow-x:auto; background:#fff; border:1px solid var(--line); border-radius:12px; }
+    table { width:100%; border-collapse:collapse; font-size:0.93rem; }
+    th, td { text-align:left; padding:14px 16px; border-bottom:1px solid var(--line); }
+    th { background:#f8fafc; font-weight:700; color:var(--ink); }
+    .contact-box { background:#fff; border:1px solid var(--line); border-radius:14px; padding:32px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px; align-items:start; }
+    .form-row { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
+    label { font-size:0.86rem; font-weight:700; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; font-size:0.94rem; }
+    footer { padding:32px 0; border-top:1px solid var(--line); font-size:0.84rem; color:var(--muted); background:#fff; }
+    .disclaimer { margin-top:10px; font-size:0.8rem; color:#64748b; }
+    @media (max-width:640px) { .nav-links a:not(.btn) { display:none; } .hero { padding:48px 0 40px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">Savenas <span>Finance Operations</span></a>
+      <nav class="nav-links">
+        <a href="#services">Solutions</a>
+        <a href="#process">Read-Only Process</a>
+        <a href="#pricing">Pricing</a>
+        <a class="btn js-calendly-cta" href="#diagnostic">Book 15-Min Scope</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill">READ-ONLY RECONCILIATION &bull; 5-DAY DIAGNOSTIC TURNAROUND</span>
+        <h1>Audit-ready financial reconciliations without touching your live books.</h1>
+        <p class="lead">We automate complex GL tie-outs, Q1 commercial CAM true-ups, and three-way IOLTA trust reconciliations for finance teams, property managers, and specialized accounting partners.</p>
+        <div class="cta-row">
+          <a class="btn js-calendly-cta" href="#diagnostic">Book 15-Min Scope Call</a>
+          <a class="btn btn-outline" href="#services">Download Sample PDFs</a>
+        </div>
+        <div class="trust-bar">
+          <div><strong>100% Read-Only Intake</strong>We work strictly on exported CSV, Excel, OFX, or PDF copies. Never live ERPs.</div>
+          <div><strong>Integer-Cent Precision</strong>Automated duplicate detection, exact tie-outs, and row-level SHA-256 provenance.</div>
+          <div><strong>100% Credit-Forward</strong>Fixed-fee diagnostic credits toward cleanup or monthly automation within 14 days.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <h2>Three high-stakes reconciliation workflows</h2>
+        <p class="sub">Built with deterministic software behind every engagement so your Controller, CPA, or managing partner gets clean exception logs instead of broken spreadsheets.</p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag">Wedge A &bull; Finance Ops &amp; Fractional CFOs</span>
+            <h3>Ops &amp; Payout-to-GL Reconciliation</h3>
+            <ul>
+              <li>Tie delivery tickets, AR aging, Stripe/processor payouts, and bank feeds directly to QuickBooks or ERP ledgers.</li>
+              <li>Flag unbilled deliveries, duplicate invoice/case IDs, rate-card mismatches, and cutoff timing items.</li>
+              <li>Deliver a 6-tab Excel audit workbook, exception CSV, executive PDF report, and draft follow-ups.</li>
+            </ul>
+            <div class="price-note">5-Day Diagnostic: $2,000 flat &bull; Retainers from $2,500/mo</div>
+            <div class="sample-links">
+              <a class="sample-link" href="./samples/Wedge_A_ReconStudio_Sample.pdf" target="_blank" rel="noopener">Sample PDF: AR/GL Recon Pack</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="tag">Wedge B &bull; Commercial Real Estate</span>
+            <h3>Q1 CRE CAM True-Up Engine</h3>
+            <ul>
+              <li>Reconcile full-year GL expense pools against lease abstracts—pro-rata shares, exclusions, base stops, and caps.</li>
+              <li>Catch duplicate vendor bills, non-recoverable capital items, and >20% tenant variances before statements mail.</li>
+              <li>Deliver property tie-out summary, Excel audit workbook, and printable 1-page tenant statements.</li>
+            </ul>
+            <div class="price-note">Single-Property Pilot: $1,500–$2,000 &bull; Portfolio SaaS from $500/mo</div>
+            <div class="sample-links">
+              <a class="sample-link" href="./samples/Wedge_B_CAM_Property_Summary.pdf" target="_blank" rel="noopener">Sample PDF: Property Summary</a>
+              <a class="sample-link" href="./samples/Wedge_B_CAM_Tenant_Statement.pdf" target="_blank" rel="noopener">Sample PDF: 1-Page Tenant Stmt</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="tag">Wedge C &bull; Legal Bookkeepers &amp; Law Firms</span>
+            <h3>IOLTA Three-Way Trust Reconciliation</h3>
+            <ul>
+              <li>Tie trust bank statements, control ledger, and every client sub-ledger down to the exact cent.</li>
+              <li>Immediately surface negative client balances, unallocated deposits, bank fees, and stale uncleared checks.</li>
+              <li>Export printable bar-audit binders (including Florida Bar Rule 5-1.2 &amp; NY Rule 1.15 formats).</li>
+            </ul>
+            <div class="price-note">Historical Review: $1,500 flat &bull; Partner License from $350/mo</div>
+            <div class="sample-links">
+              <a class="sample-link" href="./samples/Wedge_C_IOLTA_Florida_Bar_Binder.pdf" target="_blank" rel="noopener">Sample PDF: Florida Bar Binder</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="band">
+      <div class="wrap">
+        <h2>How our read-only engagement works</h2>
+        <p class="sub">Zero ERP migrations, zero live credentials required, and zero surprise billable hours.</p>
+        <div class="steps">
+          <div class="step"><div class="step-num">STEP 01</div><strong>15-Minute Scope Check</strong><p>Confirm your source systems, date cutoff, and the exact reconciliation bottleneck.</p></div>
+          <div class="step"><div class="step-num">STEP 02</div><strong>Read-Only Export Handoff</strong><p>Sign a 1-page NDA/SOW and upload exported CSV, XLSX, or PDF copies. Live books stay untouched.</p></div>
+          <div class="step"><div class="step-num">STEP 03</div><strong>Automated Tie-Out &amp; QA</strong><p>Our reconciliation engine flags every variance, duplicate, and control gap; every exception is human-verified.</p></div>
+          <div class="step"><div class="step-num">STEP 04</div><strong>Audit-Ready Binder in 5 Days</strong><p>Receive your tie-out summary PDF, Excel workpaper pack, and exact action list for your team or CPA.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <h2>Simple, transparent pricing</h2>
+        <p class="sub">Start with a low-risk fixed-fee diagnostic. Move to recurring automation only if the first run clearly pays for itself.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Engagement Tier</th><th>Ideal For</th><th>Deliverables</th><th>Pricing</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>5-Day Read-Only Diagnostic</strong></td><td>Direct buyers testing one messy period or property</td><td>Executive PDF, Excel Audit Pack, Exception CSV, Root-Cause Memo</td><td><strong>$1,500 – $2,000</strong> flat (100% credit-forward)</td></tr>
+              <tr><td><strong>Historical Cleanup &amp; Setup</strong></td><td>Multi-quarter backlog ahead of tax, audit, or close</td><td>Full-period catch-up tie-out + custom column-mapping profile</td><td><strong>$3,500 – $7,500</strong> fixed scope</td></tr>
+              <tr><td><strong>Managed Monthly Recon</strong></td><td>Controllers &amp; property managers wanting hands-off close</td><td>Monthly/weekly automated tie-out, exception triage, binder archive</td><td><strong>$2,000 – $4,000/mo</strong></td></tr>
+              <tr><td><strong>Channel Partner License</strong></td><td>Fractional CFOs, legal bookkeepers, CRE accounting firms</td><td>White-label workpapers &amp; multi-client reconciliation engine</td><td><strong>$350 – $1,250/mo</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagnostic">
+      <div class="wrap">
+        <div class="contact-box">
+          <div>
+            <span class="tag">Start Here</span>
+            <h2>Request a sample Proof Pack or 15-minute scope call</h2>
+            <p class="sub" style="margin-bottom:16px;">Want to see a redacted synthetic tie-out before sharing a single file? Tell us which workflow you run and we'll send the matching PDF sample pack.</p>
+            <p><strong>Direct Contact:</strong> <span id="cfg-owner">Connor Savenas</span> &bull; <span id="cfg-brand">Savenas Finance Operations</span><br />
+            <strong>Location:</strong> <span id="cfg-loc">Southwest Florida &amp; Remote Nationwide</span><br />
+            <strong>Email:</strong> <span id="cfg-email"><em>Set contactEmail in site-config.js before deploy</em></span></p>
+            <div style="margin-top:16px;">
+              <a class="btn btn-outline js-calendly-cta" href="#diagnostic">Schedule 15-Min Scope Call</a>
+            </div>
+          </div>
+          <form id="diagnostic-form">
+            <div class="form-row"><label for="name">Your Name</label><input id="name" name="name" type="text" placeholder="Jane Doe" required /></div>
+            <div class="form-row"><label for="email">Work Email</label><input id="email" name="email" type="email" placeholder="controller@company.com" required /></div>
+            <div class="form-row"><label for="wedge">Reconciliation Workflow</label>
+              <select id="wedge" name="wedge">
+                <option>Ops / Payout-to-GL Reconciliation (Wedge A)</option>
+                <option>Q1 CRE CAM True-Up &amp; Lease Recon (Wedge B)</option>
+                <option>IOLTA Three-Way Trust Reconciliation (Wedge C)</option>
+                <option>Channel Partner / White-Label Inquiry</option>
+              </select>
+            </div>
+            <div class="form-row"><label for="notes">Systems &amp; Volume (Optional)</label><textarea id="notes" name="notes" rows="3" placeholder="e.g., QuickBooks + Stripe, 12 commercial leases, or 15 law firm IOLTA accounts"></textarea></div>
+            <button id="submit-btn" class="btn" type="submit">Send Sample Pack Request</button>
+            <p id="form-msg" style="margin-top:10px;font-size:0.86rem;color:#0369a1;font-weight:600;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>&copy; 2027 Savenas Finance Operations.</strong> All rights reserved.
+      <p class="disclaimer">Read-Only Operational Reconciliation Notice: Savenas Finance Operations provides financial operations consulting and software-assisted reconciliation workpapers for internal review. Services do not constitute legal advice, a CPA audit or attest/assurance opinion, tax preparation, or supervising attorney bar certification.</p>
+    </div>
+  </footer>
+  <script src="./site-config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.SITE_CONFIG || {};
+      var isSet = function (v, ph) { return typeof v === "string" && v.trim() && v.indexOf(ph) === -1; };
+      if (isSet(cfg.contactEmail, "YOUR_")) {
+        var el = document.getElementById("cfg-email");
+        el.innerHTML = "";
+        var a = document.createElement("a");
+        a.href = "mailto:" + cfg.contactEmail;
+        a.textContent = cfg.contactEmail;
+        el.appendChild(a);
+      }
+      if (isSet(cfg.calendlyUrl, "YOUR_")) {
+        document.querySelectorAll(".js-calendly-cta").forEach(function (btn) {
+          btn.href = cfg.calendlyUrl;
+          btn.target = "_blank";
+          btn.rel = "noopener";
+        });
+      }
+      var form = document.getElementById("diagnostic-form");
+      var msg = document.getElementById("form-msg");
+      var submitBtn = document.getElementById("submit-btn");
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var payload = {
+          name: document.getElementById("name").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          wedge: document.getElementById("wedge").value,
+          notes: document.getElementById("notes").value.trim()
+        };
+        if (isSet(cfg.formspreeId, "YOUR_")) {
+          submitBtn.disabled = true;
+          msg.textContent = "Sending request...";
+          try {
+            var res = await fetch("https://formspree.io/f/" + encodeURIComponent(cfg.formspreeId), {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Accept": "application/json" },
+              body: JSON.stringify(payload)
+            });
+            if (res.ok) {
+              msg.textContent = "Received. We will reply within 1 business day with your matching PDF sample pack.";
+              form.reset();
+            } else {
+              msg.textContent = "Submission failed. Please email us directly or try again.";
+            }
+          } catch (err) {
+            msg.textContent = "Network error. Please email us directly.";
+          } finally {
+            submitBtn.disabled = false;
+          }
+        } else if (isSet(cfg.contactEmail, "YOUR_")) {
+          var subj = encodeURIComponent("Sample Pack / Scope Request: " + payload.wedge);
+          var body = encodeURIComponent("Name: " + payload.name + "\nWork Email: " + payload.email + "\nWorkflow: " + payload.wedge + "\nNotes: " + payload.notes);
+          window.location.href = "mailto:" + cfg.contactEmail + "?subject=" + subj + "&body=" + body;
+          msg.textContent = "Opening your email client with a pre-filled scope request.";
+        } else {
+          msg.textContent = "Config pending: add your Formspree ID or business email in site-config.js before deploying.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
